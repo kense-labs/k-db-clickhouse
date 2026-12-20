@@ -1,6 +1,6 @@
 package {
     name = "db_clickhouse"
-    version = "0.1.1"
+    version = "0.1.2"
     license = "MIT"
     edition = "2026"
     description = "K0644 K 分析数据库 (数据与存储 / 多模型数据)"

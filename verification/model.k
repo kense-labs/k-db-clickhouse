@@ -12,10 +12,10 @@ fn main() {
             for h in 1..4 {
                 for rows in 0..2 {
                     var mt = db_clickhouse::MergeTree { max_parts: max_p, .. };
-                    if pre >= 1 && max_p >= 1 { db_clickhouse::insert_rows(mt, 1, 1, 10); }
-                    if pre >= 2 && max_p >= 2 { db_clickhouse::insert_rows(mt, 2, 2, 20); }
-                    let before_p = mt.parts;
-                    let before_r = mt.total_rows;
+                    let before_p = if pre < max_p { pre } else { max_p };
+                    let before_r = if before_p == 0 { 0 } else if before_p == 1 { 10 } else { 30 };
+                    if before_p >= 1 { mt.hashes[0] = 1; mt.parts = 1; mt.total_rows = 10; }
+                    if before_p >= 2 { mt.hashes[1] = 2; mt.parts = 2; mt.total_rows = 30; }
                     let dup = (h == 1 && before_p >= 1) || (h == 2 && before_p >= 2);
                     let exp = rows > 0 && (dup || before_p < max_p);
                     let r = db_clickhouse::insert_rows(mt, 9, h, rows * 5);

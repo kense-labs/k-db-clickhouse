@@ -1,0 +1,10 @@
+namespace core;
+
+import std;
+
+fn seen_hash(hashes: const i64[:], n: i64, h: i64) -> bool {
+    for i in 0..n {
+        if hashes[i] == h { return true; }
+    }
+    return false;
+}

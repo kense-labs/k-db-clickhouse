@@ -1,4 +1,4 @@
-namespace core;
+namespace db_clickhouse_core;
 
 import std;
 

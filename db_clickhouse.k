@@ -1,7 +1,7 @@
 namespace db_clickhouse;
 
 import std;
-import .internal.core;
+import .internal.db_clickhouse_core;
 
 struct MergeTree {
     max_parts:  i64     = 8,
@@ -28,7 +28,7 @@ fn insert_rows(tbl: MergeTree&, req_id: i64, block_hash: i64, rows: i64) -> Inse
     if req_id <= 0 || rows <= 0 || block_hash <= 0 {
         return InsertReply { ok: false, rc: 1, req_id: req_id, deduped: false, total_rows: tbl.total_rows };
     }
-    if core::seen_hash(tbl.hashes[..], tbl.parts, block_hash) {
+    if db_clickhouse_core::seen_hash(tbl.hashes[..], tbl.parts, block_hash) {
         return InsertReply { ok: true, rc: 0, req_id: req_id, deduped: true, total_rows: tbl.total_rows };
     }
     let lim = if tbl.max_parts < 16 { tbl.max_parts } else { 16 };

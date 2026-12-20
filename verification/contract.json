@@ -2,7 +2,7 @@
   "scope": "ClickHouse MergeTree 分区块幂等写入器，校验请求号与块哈希去重，拒绝空块或超出分区容量上限。",
   "domain": "分区容量 1..3、行数 0..3 与重复/新块哈希组合共 36 组写入。",
   "mutant": [
-    "    if core::seen_hash(tbl.hashes[..], tbl.parts, block_hash) {",
-    "    if !core::seen_hash(tbl.hashes[..], tbl.parts, block_hash) {"
+    "    if db_clickhouse_core::seen_hash(tbl.hashes[..], tbl.parts, block_hash) {",
+    "    if !db_clickhouse_core::seen_hash(tbl.hashes[..], tbl.parts, block_hash) {"
   ]
 }

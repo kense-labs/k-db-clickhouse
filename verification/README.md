@@ -1,10 +1,10 @@
 # 有限域契约验证
 
-- 实现提交 `78449aea7be5f399651275d30847dc2750c74e2c`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `2ac7eb407189992fcb8714b56e15ad6ddafa0605`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为ClickHouse MergeTree 分区块幂等写入器，校验请求号与块哈希去重，拒绝空块或超出分区容量上限。
 - [独立判据及枚举](model.k) 生成 36 个观察值，期望为真的有 13 个，为假的有 23 个。
 - 输入边界为分区容量 1..3、行数 0..3 与重复/新块哈希组合共 36 组写入。
-- 契约文件 SHA-256 为 `188ea08af5a97d064a6edbe84492e6cac27130934808bf3a9881dfe1fdc2545c`。
+- 契约文件 SHA-256 为 `92c58643d44bb7bd2a6bb5e81f62a404f749600136d792fed388769fa990d7ed`。
 
 ## 结果
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `    if core::seen_hash(tbl.hashes[..], tbl.parts, block_hash) {` 改为 `    if !core::seen_hash(tbl.hashes[..], tbl.parts, block_hash) {` 后，第 1 号观察值出现反例。预期 1，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `    if db_clickhouse_core::seen_hash(tbl.hashes[..], tbl.parts, block_hash) {` 改为 `    if !db_clickhouse_core::seen_hash(tbl.hashes[..], tbl.parts, block_hash) {` 后，第 1 号观察值出现反例。预期 1，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 

@@ -18,13 +18,13 @@ struct InsertReply {
     total_rows: i64  = 0,
 }
 
-fn clickhouse_diagnostic(rc: i64) -> const u8[:] {
+inline fn clickhouse_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid request id or row count"; }
     return "too many active MergeTree parts";
 }
 
-fn insert_rows(tbl: MergeTree&, req_id: i64, block_hash: i64, rows: i64) -> InsertReply {
+inline fn insert_rows(tbl: MergeTree&, req_id: i64, block_hash: i64, rows: i64) -> InsertReply {
     if req_id <= 0 || rows <= 0 || block_hash <= 0 {
         return InsertReply { ok: false, rc: 1, req_id: req_id, deduped: false, total_rows: tbl.total_rows };
     }
@@ -35,7 +35,7 @@ fn insert_rows(tbl: MergeTree&, req_id: i64, block_hash: i64, rows: i64) -> Inse
     if tbl.parts >= lim {
         return InsertReply { ok: false, rc: 2, req_id: req_id, deduped: false, total_rows: tbl.total_rows };
     }
-    tbl.hashes[tbl.parts] = block_hash;
+    tbl.hashes[(tbl.parts) & 15] = block_hash;
     tbl.parts += 1;
     tbl.total_rows += rows;
     return InsertReply { ok: true, rc: 0, req_id: req_id, deduped: false, total_rows: tbl.total_rows };
